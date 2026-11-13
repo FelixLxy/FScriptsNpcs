@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #0a0b0d;
+  color: #e7e9ee;
+  font-family: 'Titillium Web', Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.carbon {
+  background-color: #0b0c0f;
+  background-image:
+    linear-gradient(27deg, #121318 5px, transparent 5px),
+    linear-gradient(207deg, #121318 5px, transparent 5px),
+    linear-gradient(27deg, #0e0f13 5px, transparent 5px),
+    linear-gradient(207deg, #0e0f13 5px, transparent 5px),
+    linear-gradient(90deg, #0c0d10 10px, transparent 10px),
+    linear-gradient(#0d0e12 25%, #0b0c0f 25%, #0b0c0f 50%, transparent 50%, transparent 75%, #101116 75%, #101116);
+  background-size: 20px 20px;
+  background-position: 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
+}
+.panel {
+  @apply bg-rc-panel border border-rc-line rounded-md;
+}
+.panel-h {
+  @apply flex items-center justify-between gap-2 px-3 py-2 border-b border-rc-line text-[11px] uppercase tracking-[0.18em] text-rc-muted font-semibold;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded px-3 py-1.5 text-sm font-semibold border transition-colors select-none disabled:opacity-35 disabled:cursor-not-allowed;
+  @apply bg-rc-panel2 border-rc-line text-gray-100 hover:bg-[#222631] hover:border-[#3a404d];
+}
+.btn-sm { @apply px-2 py-1 text-xs; }
+.btn-red { @apply bg-[#3a0d0c] border-[#7a1612] text-red-100 hover:bg-[#5a1210]; }
+.btn-yellow { @apply bg-[#3a3100] border-[#7d6a00] text-yellow-100 hover:bg-[#524600]; }
+.btn-green { @apply bg-[#06301a] border-[#0f6b39] text-green-100 hover:bg-[#0a4526]; }
+.btn-blue { @apply bg-[#0c2240] border-[#1f4f8f] text-blue-100 hover:bg-[#123160]; }
+.btn-primary { @apply bg-rc-red border-rc-red text-white hover:bg-[#ff1a12]; }
+.chip { @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider; }
+.tbl th { @apply text-[10px] uppercase tracking-wider text-rc-muted font-semibold text-left px-2 py-1.5 border-b border-rc-line whitespace-nowrap; }
+.tbl td { @apply px-2 py-1 border-b border-[#1c1f26] whitespace-nowrap; }
+.tbl tr:hover td { @apply bg-[#161920]; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.input { @apply bg-[#0d0f13] border border-rc-line rounded px-2 py-1.5 text-sm outline-none focus:border-rc-red; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #2a2f3a; border-radius: 3px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+.stripe-red { background: repeating-linear-gradient(-45deg, #e10600 0 10px, #9a0400 10px 20px); }
+.stripe-yellow { background: repeating-linear-gradient(-45deg, #ffd400 0 10px, #1a1a1a 10px 20px); }
+@keyframes pulse-ring { 0% { r: 6; opacity: .9 } 100% { r: 18; opacity: 0 } }
+.hazard-pulse { animation: pulse-ring 1.2s ease-out infinite; }
+input[type=range] { accent-color: #e10600; }
